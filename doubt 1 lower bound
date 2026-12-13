@@ -1,0 +1,27 @@
+#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Custom comparator for case-insensitive comparison
+bool comp(const string &a, const string &b)
+{
+    return lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(),
+                                   [](char c1, char c2) { return tolower(c1) < tolower(c2); });
+}
+
+int main()
+{
+    vector<string> v = {"Apple", "banana", "Cherry", "date", "Elderberry"};
+
+    // Finding lower bound of "Avocado"
+    auto lb = lower_bound(v.begin(), v.end(), "Avocado", comp);
+
+    // Checking if lower bound is found
+    if (lb != v.end())
+        cout << *lb;
+    else
+        cout << "Lower bound not found!";
+
+    return 0;
+}
